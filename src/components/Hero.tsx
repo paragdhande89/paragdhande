@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { ArrowUpRight, FileText, Mail, MapPin } from 'lucide-react';
-import { PROFILE } from '../data/profileData';
+import { ASSETS, PROFILE } from '../data/profileData';
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -25,6 +26,9 @@ const ARCHITECTURE_PILLARS = [
 ];
 
 export default function Hero({ onOpenResume }: HeroProps) {
+  const [photoError, setPhotoError] = useState(false);
+  const showProfilePhoto = Boolean(ASSETS.profilePhoto) && !photoError;
+
   return (
     <section
       id="overview"
@@ -93,76 +97,41 @@ export default function Hero({ onOpenResume }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: Translucent Architectural Infrastructure Panel with Geometric Mesh Header */}
+          {/* Right Column: Profile Portrait Frame + Infrastructure Footprint Panel */}
           <div className="lg:col-span-5">
-            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/50 bg-[#0F1626]/78 backdrop-blur-md">
-              {/* Custom Inline SVG Polygonal Topology Accent (echoing blue-to-violet mesh aesthetic) */}
-              <div
-                aria-hidden="true"
-                className="relative h-28 w-full overflow-hidden border-b border-slate-800/80 bg-gradient-to-r from-[#0E243D]/70 via-[#151C36]/60 to-[#27173E]/70"
-              >
-                <svg
-                  viewBox="0 0 460 120"
-                  fill="none"
-                  className="h-full w-full"
-                  preserveAspectRatio="xMidYMid slice"
-                >
-                  <defs>
-                    <linearGradient
-                      id="meshLineGrad"
-                      x1="0%"
-                      y1="0%"
-                      x2="100%"
-                      y2="0%"
+            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/55 bg-[#0F1626]/80 backdrop-blur-md">
+              {/* Top Profile Header Block (ready for Parag's uploaded portrait) */}
+              <div className="flex items-center gap-4 border-b border-slate-800/80 bg-gradient-to-r from-[#0E223A]/70 via-[#141B33]/60 to-[#24163A]/65 p-6">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-600/60 bg-[#0A1324]">
+                  {showProfilePhoto && ASSETS.profilePhoto ? (
+                    <img
+                      src={ASSETS.profilePhoto}
+                      alt={`Portrait of ${PROFILE.fullName}`}
+                      referrerPolicy="no-referrer"
+                      onError={() => setPhotoError(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <div
+                      aria-label={`${PROFILE.fullName} profile monogram`}
+                      className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#132944] via-[#1B2240] to-[#2B1B42]"
                     >
-                      <stop offset="0%" stopColor="#5EB3E4" stopOpacity="0.65" />
-                      <stop
-                        offset="55%"
-                        stopColor="#9399D6"
-                        stopOpacity="0.55"
-                      />
-                      <stop
-                        offset="100%"
-                        stopColor="#C08FD9"
-                        stopOpacity="0.65"
-                      />
-                    </linearGradient>
-                  </defs>
-                  {/* Interconnected network edges */}
-                  <g stroke="url(#meshLineGrad)" strokeWidth="1">
-                    <line x1="28" y1="30" x2="112" y2="74" />
-                    <line x1="28" y1="30" x2="136" y2="24" />
-                    <line x1="112" y1="74" x2="136" y2="24" />
-                    <line x1="112" y1="74" x2="218" y2="56" />
-                    <line x1="136" y1="24" x2="218" y2="56" />
-                    <line x1="136" y1="24" x2="262" y2="20" />
-                    <line x1="218" y1="56" x2="262" y2="20" />
-                    <line x1="218" y1="56" x2="298" y2="92" />
-                    <line x1="112" y1="74" x2="202" y2="106" />
-                    <line x1="218" y1="56" x2="202" y2="106" />
-                    <line x1="202" y1="106" x2="298" y2="92" />
-                    <line x1="262" y1="20" x2="364" y2="48" />
-                    <line x1="218" y1="56" x2="364" y2="48" />
-                    <line x1="298" y1="92" x2="364" y2="48" />
-                    <line x1="364" y1="48" x2="432" y2="26" />
-                    <line x1="364" y1="48" x2="424" y2="94" />
-                    <line x1="298" y1="92" x2="424" y2="94" />
-                  </g>
-                  {/* Network nodes */}
-                  <circle cx="28" cy="30" r="3.5" fill="#5EB3E4" fillOpacity="0.85" />
-                  <circle cx="112" cy="74" r="4.5" fill="#6BB6E3" fillOpacity="0.9" />
-                  <circle cx="136" cy="24" r="3" fill="#7CAEE0" fillOpacity="0.75" />
-                  <circle cx="218" cy="56" r="5" fill="#9AA0D9" fillOpacity="0.95" />
-                  <circle cx="202" cy="106" r="3" fill="#959BD6" fillOpacity="0.7" />
-                  <circle cx="262" cy="20" r="3.5" fill="#A598D6" fillOpacity="0.8" />
-                  <circle cx="298" cy="92" r="4.5" fill="#B393D8" fillOpacity="0.85" />
-                  <circle cx="364" cy="48" r="5" fill="#BE90DA" fillOpacity="0.9" />
-                  <circle cx="432" cy="26" r="3" fill="#C994DF" fillOpacity="0.75" />
-                  <circle cx="424" cy="94" r="3.5" fill="#C591DC" fillOpacity="0.8" />
-                </svg>
-                <div className="absolute bottom-3 left-6">
+                      <span className="font-display text-2xl font-semibold tracking-tight text-slate-100">
+                        PD
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="min-w-0">
                   <p className="text-xs font-medium text-[#7DD3FC]">
-                    Infrastructure Footprint
+                    Infrastructure Profile
+                  </p>
+                  <p className="mt-0.5 truncate font-display text-lg font-semibold text-white">
+                    {PROFILE.fullName}
+                  </p>
+                  <p className="mt-0.5 truncate text-xs text-slate-300">
+                    Bubble Creations Digital Studios · Pune
                   </p>
                 </div>
               </div>

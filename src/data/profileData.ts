@@ -1,5 +1,13 @@
+import imgNasStorage from '../assets/images/it_nas_storage_array_1796209065432.jpg';
+import imgNetworkSwitch from '../assets/images/it_network_switch_1796209060720.jpg';
+import imgSecurityCctv from '../assets/images/it_security_cctv_access_1796209064771.jpg';
+import imgServerVirt from '../assets/images/it_server_virtualization_1796209062437.jpg';
+import imgVfxRenderFarm from '../assets/images/it_vfx_render_farm_1796209064252.jpg';
+import imgWorkstationPc from '../assets/images/it_workstation_pc_1796209062418.jpg';
+
 export const ASSETS = {
   resumePdf: `${import.meta.env.BASE_URL}assets/aistudio/Parag_Pramod_Dhande_Senior_System_Administrator_Resume_ec368ff9.pdf`,
+  profilePhoto: null as string | null,
 } as const;
 
 export type SkillGroupId =
@@ -9,6 +17,73 @@ export type SkillGroupId =
   | 'storage-net'
   | 'vfx-remote'
   | 'security-ops';
+
+export interface InfrastructureVisual {
+  id: string;
+  title: string;
+  subtitle: string;
+  group: Exclude<SkillGroupId, 'all'>;
+  searchHint: string;
+  image: string;
+  alt: string;
+}
+
+export const INFRASTRUCTURE_SHOWCASE: InfrastructureVisual[] = [
+  {
+    id: 'workstations-pc',
+    title: 'Production Workstations & OS',
+    subtitle: '100+ Windows 10/11 & Rocky / CentOS / Ubuntu systems',
+    group: 'systems',
+    searchHint: '',
+    image: imgWorkstationPc,
+    alt: 'Dual-monitor VFX and Linux engineering workstation PC tower on a dark studio desk',
+  },
+  {
+    id: 'network-switching',
+    title: 'Managed Switches & Firewalls',
+    subtitle: 'VLANs · VPN · Sophos Firewall · Routing & ACLs',
+    group: 'storage-net',
+    searchHint: '',
+    image: imgNetworkSwitch,
+    alt: 'Enterprise rackmount managed network switch with structured Ethernet and fiber optic patch cables',
+  },
+  {
+    id: 'server-virtualization',
+    title: 'Virtualization & Server Racks',
+    subtitle: 'VMware ESXi · Proxmox VE · Windows Server & Samba AD',
+    group: 'cloud-virt',
+    searchHint: '',
+    image: imgServerVirt,
+    alt: 'Enterprise virtualization blade server rack inside a dark server room',
+  },
+  {
+    id: 'nas-storage',
+    title: '100TB+ Enterprise NAS Storage',
+    subtitle: 'TrueNAS · Netgear ReadyNAS · RAID & Rsync DR',
+    group: 'storage-net',
+    searchHint: '',
+    image: imgNasStorage,
+    alt: 'High-capacity enterprise NAS RAID storage array with hot-swap drive bays',
+  },
+  {
+    id: 'vfx-render-farm',
+    title: 'VFX Render Farm Cluster',
+    subtitle: 'Thinkbox Deadline · FlexLM / RLM · Maya, Nuke & Houdini',
+    group: 'vfx-remote',
+    searchHint: '',
+    image: imgVfxRenderFarm,
+    alt: 'High-density VFX render farm server cabinet with structured cabling',
+  },
+  {
+    id: 'security-cctv-access',
+    title: 'CCTV, Biometric & TPN Security',
+    subtitle: 'IP Cameras · NVR/DVR · RFID Access & TPN Compliance',
+    group: 'security-ops',
+    searchHint: '',
+    image: imgSecurityCctv,
+    alt: 'Enterprise IP dome CCTV security camera mounted next to a biometric RFID access control terminal',
+  },
+];
 
 export interface SkillDomain {
   id: string;

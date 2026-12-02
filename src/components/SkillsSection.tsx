@@ -1,6 +1,7 @@
-import { Fragment, useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { Fragment, useMemo, useRef, useState } from 'react';
+import { Search, Server, X } from 'lucide-react';
 import {
+  INFRASTRUCTURE_SHOWCASE,
   SKILL_DOMAINS,
   SKILL_GROUPS,
   type SkillGroupId,
@@ -30,6 +31,8 @@ function highlightMatch(text: string, query: string) {
 export default function SkillsSection() {
   const [selectedGroup, setSelectedGroup] = useState<SkillGroupId>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const skillLedgerRef = useRef<HTMLDivElement | null>(null);
 
   const filteredDomains = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -53,6 +56,15 @@ export default function SkillsSection() {
     setSearchQuery('');
   };
 
+  const handleSelectShowcaseCard = (group: Exclude<SkillGroupId, 'all'>) => {
+    setSelectedGroup((prev) => (prev === group ? 'all' : group));
+    setSearchQuery('');
+    skillLedgerRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+    });
+  };
+
   return (
     <section
       id="skills"
@@ -63,15 +75,15 @@ export default function SkillsSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#7DD3FC]">
-              Technical Capabilities
+              Technical Capabilities &amp; Systems
             </p>
             <h2 className="headline-balance mt-2.5 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               Core Technical Skills
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-slate-300/90">
-              Eleven specialized infrastructure domains covering cross-platform
-              operating systems, directory architecture, virtualization, 100TB+
-              storage arrays, VFX render farms, and physical security systems.
+              Hands-on administration across enterprise workstations, managed
+              network switches, virtualization racks, 100TB+ NAS storage, VFX
+              render farms, and physical security hardware.
             </p>
           </div>
 
@@ -107,8 +119,70 @@ export default function SkillsSection() {
           </div>
         </div>
 
+        {/* 6-Card IT Hardware & Infrastructure Visual Showcase */}
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {INFRASTRUCTURE_SHOWCASE.map((item) => {
+            const isSelected = selectedGroup === item.group;
+            const imgFailed = failedImages[item.id];
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelectShowcaseCard(item.group)}
+                aria-pressed={isSelected}
+                className={`group relative flex flex-col overflow-hidden rounded-xl border text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
+                  isSelected
+                    ? 'border-[#38BDF8] bg-[#131E33]/90'
+                    : 'border-slate-700/60 bg-[#111726]/80 hover:border-slate-500/80'
+                }`}
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0D1424]">
+                  {!imgFailed ? (
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedImages((prev) => ({
+                          ...prev,
+                          [item.id]: true,
+                        }))
+                      }
+                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#132944] via-[#171E36] to-[#28183D] p-6 text-slate-300">
+                      <Server className="h-7 w-7 text-[#7DD3FC]" aria-hidden="true" />
+                      <span className="text-xs font-medium">{item.title}</span>
+                    </div>
+                  )}
+
+                  {/* Measured contrast scrim */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#080C14]/92 via-[#0A0E17]/30 to-transparent"
+                  />
+
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <h3 className="font-display text-base font-semibold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-200/90">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Interactive Filter Tabs */}
-        <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div
+          ref={skillLedgerRef}
+          className="mt-12 flex flex-col justify-between gap-4 border-t border-slate-800/70 pt-10 sm:flex-row sm:items-center"
+        >
           <div
             role="tablist"
             aria-label="Skill domain categories"

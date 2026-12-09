@@ -23,7 +23,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0A0E17]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1580px] items-center justify-between gap-8 px-4 sm:px-6">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#overview"

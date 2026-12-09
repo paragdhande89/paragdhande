@@ -34,7 +34,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
       id="overview"
       className="relative border-b border-slate-800/70 bg-gradient-to-b from-[#0A0E17]/30 via-[#0A0E17]/40 to-[#0A0E17]/55"
     >
-      <div className="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 lg:pt-20 lg:pb-20">
+      <div className="mx-auto max-w-[1580px] px-4 pt-14 pb-16 sm:px-6 lg:pt-20 lg:pb-20">
         {/* 2-Column Split Hero */}
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Typographic Hierarchy & Primary Action */}

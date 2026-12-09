@@ -93,7 +93,7 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
 
   return (
     <section id="contact" className="bg-[#0C1222]/60 pt-20 pb-12 lg:pt-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1580px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left 5 Columns: Direct Contact Channels */}
           <div className="lg:col-span-5">

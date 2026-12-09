@@ -71,7 +71,7 @@ export default function SkillsSection() {
       id="skills"
       className="border-b border-slate-800/70 bg-[#0A0E17]/48 py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1580px] px-4 sm:px-6">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

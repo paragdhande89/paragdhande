@@ -86,7 +86,7 @@ export default function ExperienceSection() {
       id="experience"
       className="border-b border-slate-800/70 bg-[#0C1222]/58 py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1580px] px-4 sm:px-6">
         {/* Section Header + View Mode Toggle */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
@@ -149,7 +149,7 @@ export default function ExperienceSection() {
               return (
                 <div
                   key={entry.id}
-                  className="group/item relative grid grid-cols-1 items-start gap-6 pl-12 lg:grid-cols-2 lg:gap-16 lg:pl-0"
+                  className="group/item relative grid grid-cols-1 items-start gap-6 pl-11 lg:grid-cols-2 lg:gap-14 lg:pl-0"
                 >
                   {/* Center / Rail Milestone Node */}
                   <div
@@ -162,7 +162,7 @@ export default function ExperienceSection() {
                   {/* Horizontal Connector Arm on Desktop */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute top-10 hidden h-px w-8 bg-slate-700/70 transition-colors duration-200 group-hover/item:bg-[#38BDF8]/70 lg:block ${
+                    className={`pointer-events-none absolute top-10 hidden h-px w-2.5 bg-slate-700/70 transition-colors duration-200 group-hover/item:bg-[#38BDF8]/70 lg:block ${
                       isLeft
                         ? 'right-1/2 mr-[18px]'
                         : 'left-1/2 ml-[18px]'

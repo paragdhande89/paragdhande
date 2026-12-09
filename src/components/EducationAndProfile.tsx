@@ -9,7 +9,7 @@ export default function EducationAndProfile() {
       id="education"
       className="border-b border-slate-800/70 bg-[#0A0E17]/48 py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1580px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
           {/* Left 7 Columns: Education Ledger */}
           <div className="lg:col-span-7">

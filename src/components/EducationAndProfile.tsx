@@ -1,4 +1,5 @@
 import { EDUCATION, PROFILE } from '../data/profileData';
+import InteractiveCard from './InteractiveCard';
 
 export default function EducationAndProfile() {
   const { additionalInfo, strengths } = PROFILE;
@@ -27,7 +28,7 @@ export default function EducationAndProfile() {
               {EDUCATION.map((item) => (
                 <div
                   key={`${item.shortCode}-${item.year}`}
-                  className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                  className="grid grid-cols-1 gap-2 rounded-lg px-2 py-5 transition-colors duration-150 hover:bg-[#111726]/65 sm:grid-cols-12 sm:items-baseline sm:gap-4"
                 >
                   <div className="sm:col-span-2">
                     <span className="font-mono text-sm font-medium text-[#5BA4CF] tabular-nums">
@@ -103,7 +104,7 @@ export default function EducationAndProfile() {
 
           {/* Right 5 Columns: Professional Strengths */}
           <div className="lg:col-span-5">
-            <div className="rounded-xl border border-slate-700/55 bg-[#111726]/78 p-6 backdrop-blur-md sm:p-7">
+            <InteractiveCard className="p-6 sm:p-7">
               <p className="text-xs font-medium text-[#7DD3FC]">
                 Working Principles
               </p>
@@ -134,7 +135,7 @@ export default function EducationAndProfile() {
                   </li>
                 ))}
               </ol>
-            </div>
+            </InteractiveCard>
           </div>
         </div>
       </div>

@@ -97,41 +97,41 @@ export default function Hero({ onOpenResume }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: Profile Portrait Frame + Infrastructure Footprint Panel */}
+          {/* Right Column: Executive Portrait + Infrastructure Footprint Panel */}
           <div className="lg:col-span-5">
-            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/55 bg-[#0F1626]/80 backdrop-blur-md">
-              {/* Top Profile Header Block (ready for Parag's uploaded portrait) */}
-              <div className="flex items-center gap-4 border-b border-slate-800/80 bg-gradient-to-r from-[#0E223A]/70 via-[#141B33]/60 to-[#24163A]/65 p-6">
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-600/60 bg-[#0A1324]">
-                  {showProfilePhoto && ASSETS.profilePhoto ? (
-                    <img
-                      src={ASSETS.profilePhoto}
-                      alt={`Portrait of ${PROFILE.fullName}`}
-                      referrerPolicy="no-referrer"
-                      onError={() => setPhotoError(true)}
-                      className="h-full w-full object-cover object-top"
-                    />
-                  ) : (
-                    <div
-                      aria-label={`${PROFILE.fullName} profile monogram`}
-                      className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#132944] via-[#1B2240] to-[#2B1B42]"
-                    >
-                      <span className="font-display text-2xl font-semibold tracking-tight text-slate-100">
-                        PD
-                      </span>
-                    </div>
-                  )}
-                </div>
+            <div className="group/hero relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/55 bg-[#0F1626]/82 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#38BDF8]/40 hover:shadow-[0_18px_40px_-16px_rgba(56,189,248,0.22)]">
+              {/* Prominent Executive Portrait Frame */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-800/80 bg-[#0A1324]">
+                {showProfilePhoto && ASSETS.profilePhoto ? (
+                  <img
+                    src={ASSETS.profilePhoto}
+                    alt={`Portrait of ${PROFILE.fullName}`}
+                    referrerPolicy="no-referrer"
+                    onError={() => setPhotoError(true)}
+                    className="h-full w-full object-cover object-[50%_20%]"
+                  />
+                ) : (
+                  <div
+                    aria-label={`${PROFILE.fullName} profile monogram`}
+                    className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#132944] via-[#1B2240] to-[#2B1B42]"
+                  >
+                    <span className="font-display text-4xl font-semibold tracking-tight text-slate-100">
+                      PD
+                    </span>
+                  </div>
+                )}
 
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-[#7DD3FC]">
-                    Infrastructure Profile
-                  </p>
-                  <p className="mt-0.5 truncate font-display text-lg font-semibold text-white">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/90 via-[#0B1220]/20 to-transparent"
+                />
+
+                <div className="absolute inset-x-0 bottom-0 px-6 pb-4">
+                  <p className="font-display text-lg font-semibold text-white">
                     {PROFILE.fullName}
                   </p>
-                  <p className="mt-0.5 truncate text-xs text-slate-300">
-                    Bubble Creations Digital Studios · Pune
+                  <p className="mt-0.5 text-xs text-slate-200/90">
+                    Bubble Creations Digital Studios · Pune, Maharashtra
                   </p>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
                   {ARCHITECTURE_PILLARS.map((pillar) => (
                     <div
                       key={pillar.label}
-                      className="py-3 first:pt-0 last:pb-0"
+                      className="py-2.5 first:pt-0 last:pb-0"
                     >
                       <div className="text-sm font-semibold text-white">
                         {pillar.label}

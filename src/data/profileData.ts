@@ -7,7 +7,7 @@ import imgWorkstationPc from '../assets/images/it_workstation_pc_1796209062418.j
 
 export const ASSETS = {
   resumePdf: `${import.meta.env.BASE_URL}assets/aistudio/Parag_Pramod_Dhande_Senior_System_Administrator_Resume_ec368ff9.pdf`,
-  profilePhoto: null as string | null,
+  profilePhoto: `${import.meta.env.BASE_URL}assets/aistudio/file_0000000072e48211bb20b7ac77003da9_2dafddb3.png`,
 } as const;
 
 export type SkillGroupId =
@@ -94,6 +94,14 @@ export interface SkillDomain {
   items: string[];
 }
 
+export interface RoleProgressionStep {
+  title: string;
+  employmentType: string;
+  period: string;
+  duration: string;
+  location: string;
+}
+
 export interface ExperienceItem {
   id: string;
   company: string;
@@ -102,6 +110,7 @@ export interface ExperienceItem {
   location: string;
   durationNote: string;
   scopeSummary: string;
+  progression?: RoleProgressionStep[];
   highlights: string[];
   responsibilities: {
     category: string;
@@ -133,9 +142,9 @@ export const PROFILE = {
     'Senior System Administrator with 6+ years of progressive experience in enterprise IT infrastructure across Windows and Linux environments. Skilled in Active Directory, Samba AD, Microsoft 365, virtualization, enterprise storage, networking, backup, and VFX production infrastructure. Experienced in maintaining reliable IT environments, optimizing infrastructure performance, and supporting mission-critical production workflows.',
   keyMetrics: [
     {
-      value: '6+ Years',
-      label: 'Enterprise Infrastructure',
-      context: 'Senior System Administration since 2019 (IT career since 2016)',
+      value: '10+ Years',
+      label: 'Enterprise IT Operations',
+      context: '7+ yrs at Bubble Creations · 3+ yrs at GNR Solutions (since 2016)',
     },
     {
       value: '100+',
@@ -387,10 +396,33 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'Bubble Creations Digital Studios Pvt. Ltd.',
     role: 'Senior System Administrator',
     period: 'September 2019 – Present',
-    location: 'Pune',
-    durationNote: '6+ Years · Current Role',
+    location: 'Pune District, Maharashtra · On-site',
+    durationNote: '7 yrs 4 mos · 3 Progressive Roles',
     scopeSummary:
-      'End-to-end ownership of studio IT infrastructure supporting 100+ Windows/Linux production workstations, 100TB+ storage arrays, render farm operations, and TPN security compliance.',
+      'Progressed from Information Technology Executive to System Administrator and Senior System Administrator—owning studio IT infrastructure supporting 100+ Windows/Linux production workstations, 100TB+ storage arrays, render farm operations, and TPN security compliance.',
+    progression: [
+      {
+        title: 'Senior System Administrator',
+        employmentType: 'Full-time',
+        period: 'May 2026 – Present',
+        duration: '8 mos',
+        location: 'Pune District, Maharashtra · On-site',
+      },
+      {
+        title: 'System Administrator',
+        employmentType: 'Full-time',
+        period: 'Jan 2022 – Apr 2026',
+        duration: '4 yrs 4 mos',
+        location: 'Pune Division, Maharashtra · On-site',
+      },
+      {
+        title: 'Information Technology Executive',
+        employmentType: 'Full-time',
+        period: 'Sep 2019 – Dec 2021',
+        duration: '2 yrs 4 mos',
+        location: 'Pune, Maharashtra · On-site',
+      },
+    ],
     highlights: [
       '100+ production workstations (Windows & Linux)',
       '100TB+ TrueNAS & ReadyNAS storage with Rsync DR',
@@ -451,10 +483,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'GNR Solutions Pvt. Ltd.',
     role: 'Desktop Support Engineer / Technical Support',
     period: 'July 2016 – September 2019',
-    location: 'Pune',
-    durationNote: '3 Years 2 Months',
+    location: 'Pune, Maharashtra · Full-time',
+    durationNote: '3 yrs 3 mos',
     scopeSummary:
-      'Multi-environment server, virtualization, mail server, networking, and L2 endpoint operations maintaining business continuity across Windows and Linux infrastructures.',
+      'Deployed and supported Windows Server, Linux servers, virtualization, Zimbra Mail Server, networking, and L2 end-user computing environments across enterprise clients.',
     highlights: [
       'Samba Active Directory & VMware virtualization',
       'Zimbra Mail Server & shared file storage administration',
@@ -513,6 +545,33 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
 ];
 
+export interface EarlierExperienceItem {
+  title: string;
+  organization: string;
+  period: string;
+  location: string;
+  detail: string;
+}
+
+export const EARLIER_EXPERIENCE: EarlierExperienceItem[] = [
+  {
+    title: 'Computer Hardware Maintenance',
+    organization: 'Daksh Academy · Full-time',
+    period: 'Jul 2010 – Mar 2016 · 5 yrs 9 mos',
+    location: 'Dhar, Madhya Pradesh · On-site',
+    detail:
+      'Maintained computer lab workstations, hardware diagnostics, OS setup, peripheral troubleshooting, and preventive system maintenance across academic computing facilities.',
+  },
+  {
+    title: 'Hardware & Networking Support',
+    organization: 'Logic Zone Computech Pvt. Ltd.',
+    period: 'Jun 2014 – Jun 2015 · 1 yr 1 mo',
+    location: 'Dhar, Madhya Pradesh',
+    detail:
+      'Delivered desktop hardware assembly, diagnostics, structured LAN cabling, and client networking support alongside field assignments with Tarmal Computer, Dhar.',
+  },
+];
+
 export const ADDITIONAL_EXPERIENCE: {
   title: string;
   detail: string;
@@ -525,9 +584,9 @@ export const ADDITIONAL_EXPERIENCE: {
     context: 'Enterprise & Campus Networking',
   },
   {
-    title: 'Hardware & Networking Support',
+    title: 'Field Hardware & Networking',
     detail:
-      'Provided hardware and networking support at Logic Zone Computech Pvt. Ltd., Dhar, and Tarmal Computer, Dhar.',
+      'Provided hardware and networking support at Tarmal Computer, Dhar, alongside structured workstation troubleshooting.',
     context: 'Field Technical Operations',
   },
   {

@@ -6,6 +6,7 @@ import {
   SKILL_GROUPS,
   type SkillGroupId,
 } from '../data/profileData';
+import InteractiveCard from './InteractiveCard';
 
 function highlightMatch(text: string, query: string) {
   const trimmed = query.trim();
@@ -131,10 +132,10 @@ export default function SkillsSection() {
                 type="button"
                 onClick={() => handleSelectShowcaseCard(item.group)}
                 aria-pressed={isSelected}
-                className={`group relative flex flex-col overflow-hidden rounded-xl border text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
+                className={`group relative flex flex-col overflow-hidden rounded-xl border text-left transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
                   isSelected
-                    ? 'border-[#38BDF8] bg-[#131E33]/90'
-                    : 'border-slate-700/60 bg-[#111726]/80 hover:border-slate-500/80'
+                    ? 'border-[#38BDF8] bg-[#131E33]/90 shadow-[0_14px_34px_-12px_rgba(56,189,248,0.28)]'
+                    : 'border-slate-700/60 bg-[#111726]/80 hover:border-[#38BDF8]/50 hover:shadow-[0_16px_38px_-14px_rgba(56,189,248,0.22)]'
                 }`}
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0D1424]">
@@ -149,7 +150,7 @@ export default function SkillsSection() {
                           [item.id]: true,
                         }))
                       }
-                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#132944] via-[#171E36] to-[#28183D] p-6 text-slate-300">
@@ -158,6 +159,12 @@ export default function SkillsSection() {
                     </div>
                   )}
 
+                  {/* Subtle top hairline sweep on hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-5 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/80 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  />
+
                   {/* Measured contrast scrim */}
                   <div
                     aria-hidden="true"
@@ -165,7 +172,7 @@ export default function SkillsSection() {
                   />
 
                   <div className="absolute inset-x-0 bottom-0 p-4">
-                    <h3 className="font-display text-base font-semibold text-white">
+                    <h3 className="font-display text-base font-semibold text-white transition-colors duration-150 group-hover:text-[#BAE6FD]">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-200/90">
@@ -218,13 +225,14 @@ export default function SkillsSection() {
         {filteredDomains.length > 0 ? (
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filteredDomains.map((domain) => (
-              <article
+              <InteractiveCard
                 key={domain.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-700/55 bg-[#111726]/78 p-6 backdrop-blur-md transition-colors duration-150 hover:border-slate-600/80"
+                as="article"
+                className="flex flex-col justify-between p-6"
               >
                 <div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-lg font-semibold text-white">
+                    <h3 className="font-display text-lg font-semibold text-white transition-colors duration-150 group-hover/card:text-[#BAE6FD]">
                       <span className="mr-2 font-mono text-sm font-medium text-[#5BA4CF] tabular-nums">
                         {domain.index}.
                       </span>
@@ -252,7 +260,7 @@ export default function SkillsSection() {
                     ))}
                   </div>
                 </div>
-              </article>
+              </InteractiveCard>
             ))}
           </div>
         ) : (

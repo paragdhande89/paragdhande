@@ -80,24 +80,6 @@ export default function EducationAndProfile() {
                     {additionalInfo.gender}
                   </dd>
                 </div>
-
-                <div>
-                  <dt className="text-xs font-medium text-slate-400">
-                    Current Address
-                  </dt>
-                  <dd className="mt-1.5 text-sm leading-relaxed text-slate-200">
-                    {additionalInfo.currentAddress}
-                  </dd>
-                </div>
-
-                <div>
-                  <dt className="text-xs font-medium text-slate-400">
-                    Permanent Address
-                  </dt>
-                  <dd className="mt-1.5 text-sm leading-relaxed text-slate-200">
-                    {additionalInfo.permanentAddress}
-                  </dd>
-                </div>
               </dl>
             </div>
           </div>
